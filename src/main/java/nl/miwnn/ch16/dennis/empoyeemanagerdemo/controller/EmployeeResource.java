@@ -19,6 +19,7 @@ public class EmployeeResource {
     }
 
     @GetMapping("/all")
+    // ResponseEntity wraps data with additional information, like HttpStatus
     public ResponseEntity<List<Employee>>getAllEmployees() {
         List<Employee> employees = employeeService.findAllEmployees();
         return new ResponseEntity<>(employees, HttpStatus.OK);
@@ -34,6 +35,8 @@ public class EmployeeResource {
     public ResponseEntity<Employee> addEmployee(@RequestBody Employee employee) {
         Employee newEmployee = employeeService.addEmployee(employee);
         return new ResponseEntity<>(newEmployee, HttpStatus.CREATED);
+        // Returning the updated data is usually good practice
+        // Front end will be updated with the current information as wel
     }
 
     @PutMapping("/update")
@@ -43,6 +46,7 @@ public class EmployeeResource {
     }
 
     @DeleteMapping("/delete/{id}")
+    // Deleting returns no specific body
     public ResponseEntity<?> deleteEmployee(@PathVariable("id") Long id) {
         employeeService.deleteEmployee(id);
         return new ResponseEntity<>(HttpStatus.OK);
