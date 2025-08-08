@@ -88,7 +88,7 @@ public class Employee implements Serializable {
 
     @Override
     public String toString() {
-        return "Employee{" +
+        return "EmployeeService{" +
                 "id =" + id +
                 ", name = " + name +
                 ", email = " + email +
