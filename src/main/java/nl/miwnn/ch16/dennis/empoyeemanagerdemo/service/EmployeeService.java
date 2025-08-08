@@ -19,6 +19,7 @@ public class EmployeeService {
     }
 
     public Employee addEmployee(Employee employee) {
+        // Random code employee identification
         employee.setEmployeeCode(UUID.randomUUID().toString());
         return employeeRepository.save(employee);
     }
@@ -39,5 +40,5 @@ public class EmployeeService {
     public void deleteEmployee(Long id) {
         employeeRepository.deleteEmployeeById(id);
     }
-    
+
 }

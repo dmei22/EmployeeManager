@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 // Shortcut for Controller and ResponseBody annotation
-// Returns JSON instead
+// Returns JSON instea
 @RestController
 @RequestMapping("/employee")
 public class EmployeeResource {
