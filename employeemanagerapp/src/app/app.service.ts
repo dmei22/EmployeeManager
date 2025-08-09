@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {Employee} from './employee';
@@ -6,10 +6,10 @@ import {Employee} from './employee';
 @Injectable({
   providedIn: 'root'
 })
-export class EmployeeService {
+export class AppService {
 
   // Server url
-  private apiServerUrl = '';
+  private apiServerUrl = 'http://localhost:8080';
 
   // HttpClient to make requests
   constructor(private http: HttpClient) { }
@@ -30,7 +30,7 @@ export class EmployeeService {
   }
 
   // Just like the backend, deleting returns no data so void is being passed in
-  // Tracking the to be deleted employee by its id in the path
+  // Tracking the to be deleted employee by its id in the pathing
   public deleteEmployee(employeeId: number): Observable<void> {
     return this.http.delete<void>(`${this.apiServerUrl}/employee/delete/${employeeId}`);
   }
