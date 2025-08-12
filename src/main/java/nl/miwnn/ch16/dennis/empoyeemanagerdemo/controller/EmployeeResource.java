@@ -1,5 +1,6 @@
 package nl.miwnn.ch16.dennis.empoyeemanagerdemo.controller;
 
+import jakarta.transaction.Transactional;
 import nl.miwnn.ch16.dennis.empoyeemanagerdemo.model.Employee;
 import nl.miwnn.ch16.dennis.empoyeemanagerdemo.service.EmployeeService;
 import org.springframework.http.HttpStatus;

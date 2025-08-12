@@ -31,7 +31,7 @@ export class AppService {
 
   // Just like the backend, deleting returns no data so void is being passed in
   // Tracking the to be deleted employee by its id in the pathing
-  public deleteEmployee(employeeId: number): Observable<void> {
+  public deleteEmployee(employeeId: number | undefined): Observable<void> {
     return this.http.delete<void>(`${this.apiServerUrl}/employee/delete/${employeeId}`);
   }
 
